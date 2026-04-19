@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid Glass CSS - 液态玻璃效果演示</title>
+    <link rel="stylesheet" href="liquid-glass.css">
+    <style>
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 120px 0 60px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .demo-card {
+            padding: 28px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .demo-card h3 {
+            color: var(--text-primary);
+            font-size: 1.125rem;
+        }
+        
+        .demo-card p {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .button-demo {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        
+        .input-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+        
+        .badge-demo {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 24px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--glow-purple);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        
+        .hero-title-gradient {
+            background: linear-gradient(135deg, var(--glow-purple), var(--glow-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        
+        .github-link:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- 液态背景 -->
+    <div class="liquid-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span style="font-size: 1.5rem; background: linear-gradient(135deg, var(--glow-purple), var(--glow-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">◈</span>
+                <span>Liquid Glass</span>
+            </div>
+            <div class="nav-links">
+                <a href="#components" class="nav-link">组件</a>
+                <a href="#usage" class="nav-link">使用</a>
+                <a href="https://github.com/linruoxi666/liquid-glass-css" target="_blank" class="nav-link">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                CSS 液态玻璃效果
+            </div>
+            <h1 class="hero-title">
+                Liquid Glass<br>
+                <span class="hero-title-gradient">CSS 组件库</span>
+            </h1>
+            <p class="hero-subtitle">
+                轻量级的液态玻璃设计风格 CSS 库<br>
+                无需 JavaScript，纯 CSS 实现毛玻璃效果
+            </p>
+            <div class="hero-buttons">
+                <a href="liquid-glass.css" download class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    下载 CSS
+                </a>
+                <a href="#components" class="btn btn-secondary">查看组件</a>
+            </div>
+            <a href="https://github.com/linruoxi666/liquid-glass-css" target="_blank" class="github-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                linruoxi666/liquid-glass-css
+            </a>
+        </div>
+    </section>
+
+    <!-- 组件展示 -->
+    <div class="container" id="components">
+        <section class="section">
+            <h2 class="section-title">核心组件</h2>
+            <div class="demo-grid">
+                <!-- 玻璃卡片 -->
+                <div class="glass-card demo-card">
+                    <h3>🪟 玻璃卡片</h3>
+                    <p>核心组件，带有毛玻璃效果、边框高光和悬停动画。使用 backdrop-filter 实现真实的模糊效果。</p>
+                    <div class="button-demo">
+                        <span class="tag tag-purple">.glass-card</span>
+                    </div>
+                </div>
+
+                <!-- 按钮 -->
+                <div class="glass-card demo-card">
+                    <h3>🔘 按钮</h3>
+                    <p>渐变主按钮和玻璃次要按钮，带有悬停上浮效果和阴影变化。</p>
+                    <div class="button-demo">
+                        <button class="btn btn-primary">主要</button>
+                        <button class="btn btn-secondary">次要</button>
+                    </div>
+                </div>
+
+                <!-- 输入框 -->
+                <div class="glass-card demo-card">
+                    <h3>📝 输入框</h3>
+                    <p>玻璃风格输入框，聚焦时带有发光边框效果。</p>
+                    <div class="input-demo">
+                        <input type="text" class="input" placeholder="请输入文本...">
+                        <input type="password" class="input" placeholder="请输入密码...">
+                    </div>
+                </div>
+
+                <!-- 徽章 -->
+                <div class="glass-card demo-card">
+                    <h3>🏷️ 徽章</h3>
+                    <p>多种风格的徽章组件，支持渐变和玻璃两种样式。</p>
+                    <div class="badge-demo">
+                        <span class="badge badge-primary">主要</span>
+                        <span class="badge badge-secondary">次要</span>
+                        <span class="badge badge-success">成功</span>
+                        <span class="badge badge-danger">危险</span>
+                    </div>
+                </div>
+
+                <!-- 标签 -->
+                <div class="glass-card demo-card">
+                    <h3>🏷️ 标签</h3>
+                    <p>细边框标签，适合用于技术栈、分类等场景。</p>
+                    <div class="badge-demo">
+                        <span class="tag tag-cyan">React</span>
+                        <span class="tag tag-purple">CSS</span>
+                        <span class="tag tag-green">Vue</span>
+                    </div>
+                </div>
+
+                <!-- 代码面板 -->
+                <div class="glass-card demo-card">
+                    <h3>💻 代码面板</h3>
+                    <p>仿编辑器风格的代码展示面板，带有窗口控制按钮。</p>
+                    <div class="code-panel" style="margin-top: auto;">
+                        <div class="code-header">
+                            <div class="window-dots">
+                                <span class="red"></span>
+                                <span class="yellow"></span>
+                                <span class="green"></span>
+                            </div>
+                        </div>
+                        <div class="code-content">
+                            <pre>.glass-card {
+  backdrop-filter: blur(26px);
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用方法 -->
+        <section class="section" id="usage">
+            <h2 class="section-title">使用方法</h2>
+            <div class="glass-card" style="padding: 32px;">
+                <h3 style="color: var(--text-primary); margin-bottom: 16px;">1. 引入 CSS</h3>
+                <div class="code-panel" style="margin-bottom: 24px;">
+                    <div class="code-content">
+                        <pre>&lt;link rel="stylesheet" href="liquid-glass.css"&gt;</pre>
+                    </div>
+                </div>
+                
+                <h3 style="color: var(--text-primary); margin-bottom: 16px;">2. 使用组件</h3>
+                <div class="code-panel">
+                    <div class="code-content">
+                        <pre><span class="code-comment">&lt;!-- 玻璃卡片 --&gt;</span>
+&lt;div class="glass-card"&gt;
+  &lt;h3&gt;标题&lt;/h3&gt;
+  &lt;p&gt;内容&lt;/p&gt;
+&lt;/div&gt;
+
+<span class="code-comment">&lt;!-- 按钮 --&gt;</span>
+&lt;button class="btn btn-primary"&gt;主要按钮&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;次要按钮&lt;/button&gt;
+
+<span class="code-comment">&lt;!-- 液态背景 --&gt;</span>
+&lt;div class="liquid-bg"&gt;
+  &lt;div class="orb orb-1"&gt;&lt;/div&gt;
+  &lt;div class="orb orb-2"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer style="padding: 40px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 60px;">
+        <p style="color: var(--text-tertiary); font-size: 0.875rem;">
+            © 2026 Liquid Glass CSS | Made by 
+            <a href="https://github.com/linruoxi666" target="_blank" style="color: var(--glow-cyan);">linruoxi666</a>
+        </p>
+    </footer>
+</body>
+</html>
